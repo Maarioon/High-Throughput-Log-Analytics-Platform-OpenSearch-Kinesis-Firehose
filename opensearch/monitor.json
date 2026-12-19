@@ -1,0 +1,8 @@
+{
+  "name": "http-5xx-spike",
+  "type": "monitor",
+  "schedule": {"period": {"interval": 1, "unit": "MINUTES"}},
+  "inputs": [{"search": {"indices": ["logs-*"], "query": {"size": 0, "query": {"bool": {"filter": [
+    {"term": {"status_class.keyword": "5xx"}}, {"range": {"@timestamp": {"gte": "now-1m"}}}]}}}}}],
+  "triggers": [{"name": "5xx-over-threshold", "severity": "1", "condition": {"script": {"source": "ctx.results[0].hits.total.value > 500"}}}]
+}
